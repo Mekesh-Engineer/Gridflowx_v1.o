@@ -1,0 +1,10 @@
+# Independent nested Git repositories (managed via their own GitHub remotes)
+gridflowx-app1/
+gridflowx-firmware/
+gridflowx-report/
+gridflowx-simulation/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/

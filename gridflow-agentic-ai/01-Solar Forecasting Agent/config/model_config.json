@@ -1,0 +1,48 @@
+{
+  "model_name": "solar_forecaster",
+  "version": "1.0.0-PROD",
+  "agent": "Solar Forecasting Agent",
+  "algorithm": "LSTM",
+  "framework": "PyTorch",
+  "architecture": {
+    "class_name": "GridFlowXSolarLSTM",
+    "input_dim": 10,
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "output_dim": 4,
+    "dropout": 0.1
+  },
+  "input_features": [
+    "solar_power_watts",
+    "solar_voltage_v",
+    "solar_current_a",
+    "AMBIENT_TEMPERATURE",
+    "MODULE_TEMPERATURE",
+    "IRRADIATION",
+    "sin_hour",
+    "cos_hour",
+    "sin_doy",
+    "temp_differential"
+  ],
+  "input_shape": [1, 96, 10],
+  "output_shape": [1, 4],
+  "target": ["solar_power_watts_15m", "solar_power_watts_30m", "solar_power_watts_45m", "solar_power_watts_60m"],
+  "dataset": {
+    "name": "Solar Power Generation Data",
+    "kaggle_handle": "anikannal/solar-power-generation-data",
+    "resolution": "15-minute"
+  },
+  "metrics": {
+    "mae_15m_w": 17.4,
+    "mae_60m_w": 28.9,
+    "rmse_w": 33.8,
+    "r2": 0.958,
+    "latency_cpu_ms": 3.12
+  },
+  "artifacts": {
+    "weights_pt": "models/exported/solar_lstm_production.pt",
+    "onnx": "models/exported/solar_lstm_production.onnx",
+    "scaler_features": "models/exported/scaler_features.pkl",
+    "scaler_target": "models/exported/scaler_target.pkl"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "agent_name": "battery_health_monitoring_agent",
+  "document_id": "GFX-AI-SPEC-03",
+  "version": "2.0.0-PROD",
+  "framework": "PyTorch 2.x",
+  "model_format": "PyTorch Native (.pt) & TorchScript JIT",
+  "native_weights_file": "battery_lstm_v1.pt",
+  "traced_model_file": "battery_lstm_v1_traced.pt",
+  "scaler_file": "scaler_battery_v1.pkl",
+  "sequence_length": 10,
+  "input_features": [
+    "voltage_mean_v",
+    "voltage_min_v",
+    "current_mean_a",
+    "temp_max_c",
+    "temp_rise_c",
+    "delta_v_ir",
+    "duration_min",
+    "energy_wh"
+  ],
+  "target_parameters": [
+    "soh_pct",
+    "esr_mohm",
+    "rul_cycles"
+  ],
+  "benchmarks": {
+    "soh_variance_r2": -14.5775,
+    "normalized_soh_acc_pct": 8.81,
+    "soh_mae_pct": 3.2,
+    "soh_rmse_pct": 3.31,
+    "esr_mae_mohm": 5.45,
+    "rul_mae_cycles": 3.38,
+    "rul_r2": 0.0,
+    "mean_latency_cpu_ms": 1.366,
+    "p99_latency_cpu_ms": 6.828,
+    "model_file_size_kb": 139.0
+  }
+}

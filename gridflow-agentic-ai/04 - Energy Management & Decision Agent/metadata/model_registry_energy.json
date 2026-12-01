@@ -1,0 +1,68 @@
+{
+  "agent_name": "energy_management_decision_agent",
+  "document_id": "GFX-AI-SPEC-05",
+  "version": "2.0.0-PROD",
+  "framework": "PyTorch 2.x",
+  "model_format": "PyTorch Native (.pt) & TorchScript JIT",
+  "native_weights_file": "energy_decision_agent_v1.pt",
+  "traced_model_file": "energy_decision_agent_v1_traced.pt",
+  "scaler_file": "scaler_energy_v1.pkl",
+  "telemetry_features": [
+    "solar_pv_kw",
+    "facility_load_kw",
+    "grid_tariff_usd_kwh",
+    "ambient_temp_c",
+    "battery_soc",
+    "battery_voltage_v",
+    "battery_temp_c",
+    "grid_availability",
+    "net_power_imbalance",
+    "hour_of_day_sin",
+    "hour_of_day_cos",
+    "load_tier1_critical",
+    "load_tier2_essential",
+    "load_tier3_sheddable"
+  ],
+  "decision_modes": {
+    "0": {
+      "mode_name": "SELF_CONSUMPTION_CHARGE",
+      "description": "Surplus solar PV; prioritize charging battery; minimal grid export.",
+      "action_bias": "CHARGE_BATTERY",
+      "grid_status": "CONNECTED_IDLE"
+    },
+    "1": {
+      "mode_name": "PEAK_SHAVING_DISCHARGE",
+      "description": "High spot tariff window; discharge battery to offset facility demand.",
+      "action_bias": "DISCHARGE_BATTERY",
+      "grid_status": "CONNECTED_ZERO_IMPORT"
+    },
+    "2": {
+      "mode_name": "ECONOMIC_ARBITRAGE_EXPORT",
+      "description": "Battery full & electricity price peak; export energy to grid for revenue.",
+      "action_bias": "EXPORT_GRID",
+      "grid_status": "CONNECTED_EXPORT"
+    },
+    "3": {
+      "mode_name": "OFF_PEAK_GRID_CHARGE",
+      "description": "Low tariff / valley hours; charge battery from utility to ensure reserve.",
+      "action_bias": "CHARGE_FROM_GRID",
+      "grid_status": "CONNECTED_IMPORT"
+    },
+    "4": {
+      "mode_name": "EMERGENCY_ISLANDED_SHED",
+      "description": "Grid outage / low SoC reserve; isolate grid, shed non-critical tiers 3 & 4.",
+      "action_bias": "SHED_NON_CRITICAL",
+      "grid_status": "ISLANDED"
+    }
+  },
+  "metrics": {
+    "mode_accuracy_pct": 99.44,
+    "mode_macro_f1": 0.9786,
+    "stress_accuracy_pct": 8.49,
+    "battery_cmd_mae_kw": 0.082,
+    "grid_exchange_mae_kw": 0.078,
+    "mean_latency_cpu_ms": 0.548,
+    "p99_latency_cpu_ms": 2.801,
+    "model_file_size_kb": 326.39
+  }
+}

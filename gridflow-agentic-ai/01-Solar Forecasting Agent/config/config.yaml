@@ -1,0 +1,48 @@
+agent:
+  name: solar_forecasting_agent
+  version: 1.0.0-PROD
+  framework: PyTorch / ONNX Runtime
+  device: cpu
+
+data:
+  dataset_name: "Solar Power Generation Data"
+  source: "anikannal/solar-power-generation-data"
+  sampling_frequency: "15min"
+  lookback_steps: 96
+  forecast_steps: 4
+  features:
+    - solar_power_watts
+    - solar_voltage_v
+    - solar_current_a
+    - AMBIENT_TEMPERATURE
+    - MODULE_TEMPERATURE
+    - IRRADIATION
+    - sin_hour
+    - cos_hour
+    - sin_doy
+    - temp_differential
+  target: solar_power_watts
+
+model:
+  architecture: GridFlowXSolarLSTM
+  input_dim: 10
+  hidden_dim: 64
+  num_layers: 2
+  output_dim: 4
+  dropout: 0.1
+  bench_capacity_watts: 400.0
+
+training:
+  batch_size: 64
+  epochs: 70
+  learning_rate: 0.001
+  loss: AsymmetricHuberLoss
+  optimizer: AdamW
+  patience: 15
+
+paths:
+  weights: "models/exported/solar_lstm_production.pt"
+  onnx: "models/exported/solar_lstm_production.onnx"
+  scaler_features: "models/exported/scaler_features.pkl"
+  scaler_target: "models/exported/scaler_target.pkl"
+  metadata: "models/exported/model_metadata.json"

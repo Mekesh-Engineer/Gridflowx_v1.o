@@ -1,0 +1,29 @@
+{
+  "agent_name": "load_demand_forecasting_agent",
+  "version": "2.0.0-PROD",
+  "architecture": "LoadLSTMForecaster",
+  "primary_algorithm": "Horizon-Aware Residual LSTM",
+  "weights_path": "/content/drive/MyDrive/Ai-ML Training/Gridflowx/Load Demand Forecasting AI Agent/exports/weights/load_lstm_v1.pt",
+  "scaler_x_path": "/content/drive/MyDrive/Ai-ML Training/Gridflowx/Load Demand Forecasting AI Agent/exports/scalers/scaler_load_x.pkl",
+  "scaler_y_path": "/content/drive/MyDrive/Ai-ML Training/Gridflowx/Load Demand Forecasting AI Agent/exports/scalers/scaler_load_y.pkl",
+  "input_shape": [
+    1,
+    96,
+    8
+  ],
+  "output_shape": [
+    1,
+    4,
+    5
+  ],
+  "metrics": {
+    "r2_score": 0.9522,
+    "norm_accuracy_pct": 95.55,
+    "wape_accuracy_pct": 98.0,
+    "mae_15m_w": 14.93,
+    "mae_60m_w": 17.29,
+    "rmse_w": 64.93,
+    "mean_latency_cpu_ms": 1.26,
+    "p99_latency_cpu_ms": 1.94
+  }
+}

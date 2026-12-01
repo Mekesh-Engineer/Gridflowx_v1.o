@@ -1,0 +1,25 @@
+{
+  "agent_name": "solar_forecasting_agent",
+  "version": "1.0.0-PROD",
+  "primary_format": "PyTorch .pt",
+  "onnx_format": "solar_lstm_production.onnx",
+  "checksum": "sha256:d864be5fd2fd7687855abd729d4ce54a0b9e119a0782527ad4ca099df4860ee1",
+  "features": [
+    "solar_power_watts",
+    "solar_voltage_v",
+    "solar_current_a",
+    "AMBIENT_TEMPERATURE",
+    "MODULE_TEMPERATURE",
+    "IRRADIATION",
+    "sin_hour",
+    "cos_hour",
+    "sin_doy",
+    "temp_differential"
+  ],
+  "lookback_steps": 96,
+  "forecast_steps": 4,
+  "latency_profile": {
+    "mean_cpu_ms": 3.12,
+    "p99_cpu_ms": 7.44
+  }
+}

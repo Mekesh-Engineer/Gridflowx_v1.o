@@ -1,0 +1,80 @@
+{
+  "agent_name": "fault_detection_diagnostics_agent",
+  "document_id": "GFX-AI-SPEC-04",
+  "version": "2.0.0-PROD",
+  "framework": "PyTorch 2.x",
+  "model_format": "PyTorch Native (.pt) & TorchScript JIT",
+  "native_weights_file": "fault_detector_v1.pt",
+  "traced_model_file": "fault_detector_v1_traced.pt",
+  "scaler_file": "scaler_fault_v1.pkl",
+  "input_features": [
+    "solar_voltage",
+    "solar_current",
+    "battery_voltage",
+    "battery_current",
+    "battery_temp",
+    "heatsink_temp",
+    "load_total_power",
+    "dc_bus_ripple",
+    "grid_voltage",
+    "relay_consistency"
+  ],
+  "fault_taxonomy": {
+    "0": {
+      "name": "NORMAL_OPERATION",
+      "severity": "NONE",
+      "action": "MAINTAIN_CURRENT_DISPATCH",
+      "requires_trip": false
+    },
+    "1": {
+      "name": "PHOTOVOLTAIC_SHADING_DIRT",
+      "severity": "LOW",
+      "action": "ADJUST_MPPT_SWEEP_SCHEDULE_CLEANING",
+      "requires_trip": false
+    },
+    "2": {
+      "name": "BATTERY_THERMAL_RUNAWAY",
+      "severity": "CRITICAL",
+      "action": "OPEN_RELAY_3_CLAMP_CHARGE_CURRENT_ZERO",
+      "requires_trip": true
+    },
+    "3": {
+      "name": "DC_BUS_CAPACITOR_WEAR",
+      "severity": "HIGH",
+      "action": "INHIBIT_HIGH_INRUSH_INVERTER_SWITCHING",
+      "requires_trip": false
+    },
+    "4": {
+      "name": "RELAY_CONTACT_WELD",
+      "severity": "CRITICAL",
+      "action": "TRIP_MASTER_CONTACTOR_RELAY_8_ISOLATE_BRANCH",
+      "requires_trip": true
+    },
+    "5": {
+      "name": "CURRENT_SENSOR_DRIFT",
+      "severity": "MEDIUM",
+      "action": "FALLBACK_TO_SOFTWARE_ESTIMATOR_FLAG_RECALIBRATION",
+      "requires_trip": false
+    },
+    "6": {
+      "name": "AC_GRID_VOLTAGE_SAG",
+      "severity": "HIGH",
+      "action": "OPEN_RELAY_2_ENTER_AUTONOMOUS_ISLANDING",
+      "requires_trip": true
+    },
+    "7": {
+      "name": "INVERTER_OVERLOAD",
+      "severity": "HIGH",
+      "action": "SHED_TIER_4_AND_TIER_3_LOADS_IMMEDIATELY",
+      "requires_trip": false
+    }
+  },
+  "metrics": {
+    "test_accuracy_pct": 99.31,
+    "anomaly_roc_auc": 1.0,
+    "stress_accuracy_pct": 72.77,
+    "mean_latency_cpu_ms": 0.765,
+    "p99_latency_cpu_ms": 2.883,
+    "model_file_size_kb": 324.53
+  }
+}
